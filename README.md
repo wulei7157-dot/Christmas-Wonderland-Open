@@ -2,7 +2,17 @@
 
 圣诞奇境（Christmas Wonderland）是一个可自由漫步的 3D 冬日小世界。沿着雪地小径走进亮着灯的村庄，摇响铃铛，拆开藏着三语诗句的礼物。如果看到一串小脚印，记得跟上去。❄️
 
+Christmas Wonderland is a little 3D winter world you can explore at your own pace. Follow the snowy path into a village lit by lanterns, ring the bells, and unwrap gifts to find poems in English, Simplified Chinese, and Hong Kong Traditional Chinese. If you spot a trail of tiny footprints, follow it. ❄️
+
 适合在电脑浏览器里体验。点击开始后，可用 WASD 在雪地里走走；手机建议横屏。支持简体中文、香港繁体中文和英文。
+
+## 效果图 / Screenshots
+
+![亮着灯的圣诞树和雪夜村庄 / The lit Christmas tree and snowy village](docs/screenshots/winter-village.jpg)
+
+| 序幕 / Prologue | 礼物里的诗 / A poem inside a gift |
+| :---: | :---: |
+| ![星光序幕 / Starlit prologue](docs/screenshots/welcome.jpg) | ![星光礼物的诗卡 / Starlight gift poem](docs/screenshots/gift-poem.jpg) |
 
 ## 本地运行
 
