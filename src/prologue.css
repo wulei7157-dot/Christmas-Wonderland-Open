@@ -1,0 +1,372 @@
+.prologue {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 58px 22px 65px;
+}
+
+.prologue__night {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 49% 77%, #233957, #14243b 31%, #0b162a 62%, var(--midnight) 91%);
+}
+
+.prologue__air, .prologue__stars, .prologue__snow {
+  position: absolute;
+  inset: 0;
+}
+
+.prologue__air {
+  background: radial-gradient(ellipse at 47% 47%, rgb(98 106 161 / 14%), transparent 65%);
+  opacity: 0.72;
+}
+
+.prologue__stars i, .prologue__snow i, .prologue__motes i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.prologue__stars i {
+  background: #c4d8ee;
+  box-shadow: 0 0 4px #c6ddff;
+  opacity: 0.37;
+}
+
+.prologue__snow { z-index: 3; }
+.prologue__snow i {
+  background: #c9daf1;
+  box-shadow: 0 0 3px #a5bcde;
+  opacity: 0.36;
+}
+
+.prologue__woodland {
+  position: absolute;
+  z-index: 2;
+  inset: auto -2% 0;
+  height: clamp(106px, 31svh, 410px);
+  background: linear-gradient(transparent 75%, #080f20 98%);
+}
+
+.prologue__woodland--far {
+  z-index: 0;
+  bottom: 5%;
+  opacity: 0.56;
+  transform: scaleY(0.71);
+  transform-origin: bottom center;
+  background: none;
+}
+
+.prologue__woodland i {
+  position: absolute;
+  bottom: 1%;
+  aspect-ratio: var(--tree-width);
+  transform: translateX(-50%) scaleX(var(--tree-lean));
+  background: linear-gradient(#11203a, #080f20 86%);
+  clip-path: polygon(51% 0, 58% 18%, 66% 27%, 60% 26%, 72% 40%, 66% 38%, 79% 54%, 72% 52%, 88% 67%,
+    81% 65%, 99% 84%, 83% 82%, 95% 91%, 56% 88%, 55% 100%, 45% 100%, 45% 88%, 3% 93%, 19% 80%,
+    12% 81%, 27% 66%, 17% 68%, 33% 52%, 25% 55%, 39% 37%, 31% 39%, 44% 22%, 40% 24%);
+}
+.prologue__woodland--far i { background: linear-gradient(#233650, #172942); }
+
+.prologue__mist {
+  position: absolute;
+  z-index: 1;
+  inset: auto -23% 4%;
+  height: clamp(85px, 20svh, 210px);
+  background:
+    radial-gradient(ellipse at 42% 72%, rgb(133 169 209 / 23%), transparent 51%),
+    radial-gradient(ellipse 42% 27% at 72% 55%, rgb(129 167 208 / 16%), transparent),
+    radial-gradient(ellipse 25% 15% at 22% 46%, rgb(133 168 220 / 12%), transparent);
+  opacity: 0.58;
+  transform: rotate(-4deg);
+}
+
+.prologue__hero {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 920px);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: clamp(24px, 3.6svh, 37px);
+}
+
+.prologue__star {
+  --star-size: clamp(83px, 10.8vw, 132px);
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: var(--star-size);
+  aspect-ratio: 1;
+}
+
+.prologue__glimmer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.prologue__star-light {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: blur(0.35px) brightness(1) drop-shadow(0 0 10px rgb(255 219 156 / 68%)) drop-shadow(0 0 25px rgb(255 186 99 / 28%));
+}
+
+.prologue__halo, .prologue__motes {
+  position: absolute;
+  pointer-events: none;
+}
+
+.prologue__halo {
+  width: 280%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 213 155 / 37%), rgb(238 173 104 / 12%) 21%, transparent 67%);
+  opacity: 0.78;
+}
+
+.prologue__motes {
+  --motes-width: clamp(244px, 30vw, 398px);
+  width: var(--motes-width);
+  height: 160%;
+}
+.prologue__motes i { background: #ffe1aa; box-shadow: 0 0 7px #f0bb7d; opacity: 0.68; }
+.prologue__motes .is-sparkle {
+  height: 14px;
+  border-radius: 0;
+  background: radial-gradient(ellipse, #fff2cf, #e5b27e 57%, transparent 86%);
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+}
+
+.prologue__journey {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.prologue__copy h1 {
+  margin: 0;
+  color: var(--ivory);
+  font: 400 clamp(39px, 6.12vw, 88px)/0.99 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+:root:lang(zh) .prologue__copy h1 {
+  font: 500 clamp(36px, 5.95vw, 74px)/1.2 var(--serif);
+  letter-spacing: 0.065em;
+}
+
+.prologue__line {
+  margin: 24px auto 0;
+  color: #c4cede;
+  font: 400 clamp(13px, 1.35vw, 16px)/1.7 var(--sans);
+  letter-spacing: 0.035em;
+  text-wrap: balance;
+}
+
+:root:lang(en) .prologue__line {
+  font: italic 400 clamp(19px, 1.85vw, 25px)/1.35 var(--serif);
+  letter-spacing: 0.015em;
+}
+
+.prologue__action {
+  display: grid;
+  justify-items: center;
+  gap: 13px;
+  margin-top: clamp(26px, 4.65svh, 46px);
+}
+
+.prologue__start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 49px;
+  min-width: 186px;
+  padding: 0 18px;
+  border: 1px solid rgb(233 199 150 / 58%);
+  border-radius: 4px;
+  background: rgb(10 20 38 / 62%);
+  color: #f7dfbc;
+  font: 600 13px/1.3 var(--sans);
+  letter-spacing: 0.055em;
+  cursor: pointer;
+}
+
+.prologue__start::before, .prologue__start::after {
+  content: '';
+  width: 7px;
+  height: 9px;
+  opacity: 0.75;
+  background: var(--champagne);
+  clip-path: polygon(50% 0, 64% 36%, 100% 50%, 64% 64%, 50% 100%, 36% 64%, 0 50%, 36% 36%);
+}
+.prologue__start:hover:enabled {
+  border-color: #efcea0;
+  background: rgb(34 43 66 / 89%);
+  color: #fff1d9;
+  box-shadow: 0 0 24px rgb(229 182 121 / 16%);
+}
+.prologue__start:disabled { cursor: default; }
+.prologue__start:focus-visible,
+.prologue__skip:focus-visible,
+.prologue-replay:focus-visible { outline: 2px solid var(--champagne); outline-offset: 4px; }
+
+.prologue__hint {
+  margin: 0;
+  color: #b2bfd1;
+  font: 400 12px/1.55 var(--sans);
+  letter-spacing: 0.025em;
+}
+
+.prologue__skip, .prologue-replay {
+  position: absolute;
+  inset-block-start: max(17px, env(safe-area-inset-top));
+  inset-inline-start: max(14px, env(safe-area-inset-left));
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 4px;
+  background: rgb(8 15 28 / 68%);
+  color: var(--frost);
+  font: 500 11px/1.3 var(--sans);
+  cursor: pointer;
+}
+.prologue__skip:hover, .prologue-replay:hover { color: var(--ivory); background: #19253a; }
+.prologue__skip { z-index: 2; }
+.prologue-replay { z-index: 3; }
+.prologue-replay svg { display: none; }
+
+@media (max-width: 420px) {
+  .prologue-replay { display: grid; place-items: center; min-inline-size: 44px; }
+  .prologue-replay span { display: none; }
+  .prologue-replay svg { display: block; }
+}
+
+@media (max-width: 620px) {
+  .prologue__skip, .prologue-replay {
+    inset-block-start: max(8px, env(safe-area-inset-top));
+    inset-inline-start: max(8px, env(safe-area-inset-left));
+    padding-inline: 7px;
+  }
+  .prologue__copy h1 { font-size: clamp(37px, 10.2vw, 51px); }
+  .prologue__line { margin-top: 19px; }
+  .prologue__snow i:nth-child(n+9) { display: none; }
+}
+
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .prologue { padding-block: 53px 34px; }
+  .prologue__hero { gap: 15px; }
+  .prologue__star { --star-size: clamp(53px, 15.5svh, 69px); }
+  .prologue__copy h1, :root:lang(zh) .prologue__copy h1 { font-size: clamp(30px, 9.35svh, 47px); }
+  .prologue__line { margin-top: 13px; }
+  .prologue__action { gap: 9px; margin-top: 21px; }
+  .prologue__start { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .prologue__stars i { animation-name: prologue-twinkle; animation-timing-function: ease-in-out; animation-iteration-count: infinite; }
+  .prologue__snow i { animation-name: prologue-snow; animation-timing-function: linear; animation-iteration-count: infinite; }
+  .prologue__air { animation: prologue-air 21s ease-in-out infinite; }
+  .prologue__mist { animation: prologue-mist 33s ease-in-out infinite; }
+  .prologue__glimmer { animation: prologue-float 7.8s ease-in-out infinite; }
+  .prologue__halo { animation: prologue-breathe 6.4s ease-in-out infinite; }
+  .prologue__motes i { animation: prologue-mote var(--tempo) var(--offset) ease-in-out infinite; }
+  .prologue__start {
+    transition: transform 240ms cubic-bezier(.2, 1.35, .44, 1), background 200ms ease, border-color 200ms ease, box-shadow 240ms ease;
+  }
+  .prologue__start:active:enabled { transform: translateY(1px) scale(0.967); transition-duration: 95ms; }
+
+  .prologue[data-phase='revealing'] .prologue__night { animation: prologue-reveal var(--journey-flight) var(--journey-launch) ease-in-out both; }
+  .prologue[data-phase='revealing'] .prologue__copy h1 { animation: prologue-copy-out 275ms 75ms ease both; }
+  .prologue[data-phase='revealing'] .prologue__line { animation: prologue-copy-out 285ms 130ms ease both; }
+  .prologue[data-phase='revealing'] .prologue__start { animation: prologue-copy-out 255ms 195ms ease both; }
+  .prologue[data-phase='revealing'] .prologue__hint { animation: prologue-copy-out 250ms 245ms ease both; }
+  .prologue[data-phase='revealing'] .prologue__halo { animation: prologue-flare calc(var(--journey-launch) + 85ms) ease-out both; }
+  .prologue[data-phase='revealing'] .prologue__star-light { animation: prologue-awaken calc(var(--journey-launch) + 55ms) ease both; }
+  .prologue[data-phase='revealing'] .prologue__motes i { animation: prologue-gather var(--journey-launch) ease-in both; }
+
+  .wonderland[data-prologue-reveal] .greeting-ornament { animation: prologue-rise 360ms var(--scene-ready) ease-out both; }
+  .wonderland[data-prologue-reveal] .greeting h1 { animation: prologue-rise 370ms calc(var(--scene-ready) + 52ms) ease-out both; }
+  .wonderland[data-prologue-reveal] .greeting p { animation: prologue-rise 355ms calc(var(--scene-ready) + 157ms) ease-out both; }
+  .wonderland[data-prologue-reveal] .view-tools { animation: prologue-divider 350ms calc(var(--scene-ready) + 250ms) ease-out both; }
+  .wonderland[data-prologue-reveal] .view-tools::before { animation: prologue-soft-in 350ms calc(var(--scene-ready) + 250ms) ease-out both; }
+  .wonderland[data-prologue-reveal] #view-help { animation: prologue-rise 385ms calc(var(--scene-ready) + 310ms) ease-out both; }
+  .wonderland[data-prologue-reveal] .camera-presets { animation: prologue-rise 375ms calc(var(--scene-ready) + 365ms) ease-out both; }
+  .prologue-replay[data-entry-animation]:not(:focus-visible) { animation: prologue-soft-in 280ms ease-out both; }
+}
+
+@keyframes prologue-twinkle {
+  0%, 23%, 49%, 100% { opacity: 0.31; }
+  37% { opacity: 0.68; }
+  76% { opacity: 0.44; }
+}
+@keyframes prologue-snow {
+  0% { opacity: 0; transform: translate3d(-9px, -95svh, 0); }
+  19%, 75% { opacity: 0.42; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 88svh, 0); }
+}
+@keyframes prologue-air {
+  0%, 100% { opacity: 0.52; }
+  55% { opacity: 0.88; }
+}
+@keyframes prologue-mist {
+  0%, 100% { opacity: 0.52; transform: translateX(-5%) rotate(-4deg); }
+  51% { opacity: 0.83; transform: translateX(6%) translateY(-4px) rotate(-4deg); }
+}
+@keyframes prologue-float {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(5px); }
+}
+@keyframes prologue-breathe {
+  0%, 100% { opacity: 0.59; transform: scale(0.95); }
+  50% { opacity: 0.93; transform: scale(1.1); }
+}
+@keyframes prologue-mote {
+  0%, 100% { opacity: 0.53; transform: translate3d(0, 2px, 0); }
+  37% { opacity: 0.88; }
+  65% { opacity: 0.41; transform: translate3d(4px, -6px, 0); }
+}
+@keyframes prologue-gather {
+  0% { opacity: 0.62; transform: scale(1); }
+  48% { opacity: 0.92; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(var(--gather-x) * var(--motes-width)), calc(var(--gather-y) * var(--star-size) * 1.6)) scale(0.36);
+  }
+}
+@keyframes prologue-awaken {
+  23% { transform: scale(0.78); }
+  62% {
+    opacity: 1;
+    transform: scale(1.11);
+    filter: blur(0.35px) brightness(1.39) drop-shadow(0 0 15px rgb(255 213 145 / 78%)) drop-shadow(0 0 31px rgb(255 197 123 / 54%));
+  }
+  100% { opacity: 0; transform: scale(0.21); }
+}
+@keyframes prologue-flare {
+  0% { opacity: 0.75; transform: scale(1.01); }
+  24% { opacity: 0.69; transform: scale(0.83); }
+  60% { opacity: 0.93; transform: scale(1.29); }
+  100% { opacity: 0; transform: scale(0.59); }
+}
+@keyframes prologue-copy-out { to { opacity: 0; transform: translateY(7px); } }
+@keyframes prologue-reveal { to { opacity: 0; } }
+@keyframes prologue-rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes prologue-soft-in { from { opacity: 0; } }
+@keyframes prologue-divider { from { border-top-color: transparent; } }

@@ -1,0 +1,744 @@
+:root {
+  color-scheme: dark;
+  --midnight: #070e1c;
+  --ivory: #fcf0dd;
+  --champagne: #e9c796;
+  --frost: #b7c6d9;
+  --hairline: rgb(189 203 225 / 20%);
+  --gutter: clamp(38px, 7.1vw, 140px);
+  --sans: Inter, system-ui, sans-serif;
+  --serif: 'Cormorant Garamond Variable', Georgia, serif;
+  background: var(--midnight);
+  font-family: var(--sans);
+  color: var(--ivory);
+}
+
+:root:lang(zh-CN), .gift-card-copy:lang(zh-CN) {
+  --sans: 'Wonderland Sans SC', Inter, 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  --serif: 'Wonderland Serif SC', 'Noto Serif SC', 'Songti SC', SimSun, serif;
+}
+
+:root:lang(zh-HK), .gift-card-copy:lang(zh-HK) {
+  --sans: 'Wonderland Sans HK', Inter, 'Source Han Sans HK', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+  --serif: 'Wonderland Serif HK', 'Source Han Serif HK', 'Songti TC', PMingLiU, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+
+.wonderland {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: 1fr / 1fr;
+  min-block-size: 300px;
+  block-size: 100vh;
+  block-size: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 66% 53%, #1b2c47 0%, var(--midnight) 66%);
+}
+
+.wonderland::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(ellipse at 61% 48%, transparent 33%, rgb(2 7 15 / 53%) 100%),
+    linear-gradient(90deg, rgb(3 8 18 / 55%), transparent 55%),
+    linear-gradient(0deg, rgb(3 8 16 / 66%), transparent 21%);
+}
+
+.wonderland::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: '';
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, rgb(2 7 15 / 35%) 0%, rgb(2 7 15 / 24%) 30%, transparent 61%);
+  transition: opacity 450ms ease;
+}
+
+.wonderland[data-view='Top']::before { opacity: 1; }
+
+.scene { position: absolute; inset: 0; cursor: grab; }
+.scene:active { cursor: grabbing; }
+.scene:focus-visible { outline: 1px solid var(--champagne); outline-offset: -5px; }
+
+.greeting {
+  z-index: 2;
+  align-self: center;
+  justify-self: start;
+  margin: 0 0 clamp(48px, 8vh, 100px) var(--gutter);
+  pointer-events: none;
+}
+
+.greeting-ornament { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.greeting-ornament::before, .greeting-ornament::after {
+  content: '';
+  background: linear-gradient(90deg, transparent, rgb(233 199 150 / 62%));
+  width: 34px;
+  height: 1px;
+}
+.greeting-ornament::after { transform: scaleX(-1); }
+.greeting-ornament i {
+  height: 7px;
+  width: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--champagne);
+  box-shadow: 0 0 12px rgb(233 199 150 / 40%);
+}
+
+.greeting h1 {
+  margin: 0;
+  font: 400 clamp(43px, 6.65vw, 124px)/0.76 var(--serif);
+  letter-spacing: -0.029em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 32px rgb(2 8 19 / 50%);
+}
+.greeting h1 span { display: block; }
+.greeting h1 span:first-child { font-size: 0.78em; line-height: 1.05; letter-spacing: 0.035em; }
+.greeting p {
+  margin: 27px 0 0;
+  color: var(--champagne);
+  font-size: clamp(12px, 1.05vw, 16px);
+  line-height: 1.6;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+.scene-settings {
+  position: absolute;
+  z-index: 3;
+  inset-block-start: max(17px, env(safe-area-inset-top));
+  inset-inline-end: max(18px, env(safe-area-inset-right));
+  display: flex;
+  align-items: start;
+  gap: 8px;
+}
+
+.immersive-toggle {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  color: var(--frost);
+  background: rgb(8 15 28 / 88%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.immersive-toggle:is(:hover, [aria-pressed='true']) { border-color: rgb(233 199 150 / 61%); color: var(--champagne); }
+.immersive-toggle[aria-pressed='true'] { background: #25283a; }
+.immersive-toggle:focus-visible { outline: 2px solid var(--champagne); outline-offset: 2px; }
+
+.language-control {
+  display: flex;
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  background: rgb(8 15 28 / 88%);
+}
+
+.language-control button {
+  min-inline-size: 44px;
+  min-block-size: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  color: var(--frost);
+  background: transparent;
+  font: 600 11px/1 Inter, system-ui, sans-serif;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.language-control button:lang(zh) {
+  font-family: 'Language labels', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+  font-size: 13px;
+}
+.language-control button + button { border-inline-start: 1px solid var(--hairline); }
+.language-control button:hover { background: #182436; color: var(--ivory); }
+.language-control button[aria-pressed='true'] { background: #25283a; color: var(--champagne); }
+.language-control button:focus-visible { outline: 2px solid var(--champagne); outline-offset: -4px; }
+
+.view-tools {
+  z-index: 2;
+  position: absolute;
+  inset: auto var(--gutter) max(27px, env(safe-area-inset-bottom)) var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 13px;
+  border-top: 1px solid var(--hairline);
+  pointer-events: none;
+}
+.view-tools p {
+  margin: 0;
+  color: var(--frost);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.view-tools p span span { white-space: nowrap; }
+.view-tools i {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 0.63em 0.16em;
+  background: var(--champagne);
+  transform: rotate(45deg);
+}
+.view-hint--touch { display: none; }
+.object-hint {
+  display: block;
+  margin-block-end: 4px;
+  color: var(--champagne);
+  letter-spacing: 0.11em;
+}
+.camera-presets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(44px, 1fr));
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  background: rgb(8 15 28 / 83%);
+}
+.view-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 clamp(9px, 1.2vw, 16px);
+  border: 0;
+  background: transparent;
+  color: var(--ivory);
+  font: 600 10px var(--sans);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: background 180ms ease, color 180ms ease;
+  white-space: nowrap;
+}
+.view-tools button + button { border-inline-start: 1px solid var(--hairline); }
+.view-tools button:hover { background: #182436; }
+.view-tools button[aria-pressed='true'] {
+  background: #25283a;
+  color: var(--champagne);
+  box-shadow: inset 0 -2px var(--champagne);
+}
+.view-tools button:focus-visible { outline: 2px solid var(--champagne); outline-offset: -4px; }
+
+.scene-status {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 10%;
+  width: min(340px, 86%);
+  margin: 0;
+  transform: translateX(-50%);
+  text-align: center;
+  color: var(--frost);
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+.scene-status--unavailable strong { color: var(--ivory); }
+.scene-status--unavailable p { margin: 7px 0 0; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.blessing-card {
+  position: fixed;
+  inset: 0 auto 0 var(--gutter);
+  box-sizing: border-box;
+  width: min(410px, calc(100% - 2 * var(--gutter)));
+  height: fit-content;
+  max-height: calc(100svh - 28px);
+  margin: auto 0;
+  padding: 39px 38px 33px;
+  overflow: auto;
+  border: 1px solid rgb(233 199 150 / 55%);
+  border-radius: 4px;
+  background: linear-gradient(146deg, #1a2943, #101b31 58%, #0c1528);
+  color: var(--ivory);
+  box-shadow: 0 22px 80px rgb(1 6 16 / 60%);
+  text-align: center;
+}
+.blessing-card[open] { animation: blessing-appear 310ms cubic-bezier(.2,.78,.24,1) both; }
+.blessing-card::backdrop { background: rgb(4 10 22 / 24%); }
+@media (aspect-ratio > 1/1) {
+  .wonderland[data-blessing-open] .greeting { visibility: hidden; }
+}
+.blessing-card::before {
+  position: absolute;
+  inset: 7px;
+  content: '';
+  border: 1px solid rgb(233 199 150 / 17%);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.blessing-card__close {
+  position: absolute;
+  inset: 10px 10px auto auto;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--champagne);
+  cursor: pointer;
+}
+.blessing-card__close::before, .blessing-card__close::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1px;
+  content: '';
+  background: currentColor;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.blessing-card__close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+.blessing-card__close:hover { background: rgb(233 199 150 / 10%); }
+.blessing-card__close:focus-visible { outline: 2px solid var(--champagne); outline-offset: -4px; }
+.blessing-card__ornament { display: flex; justify-content: center; align-items: center; gap: 10px; margin: 0 0 17px; }
+.blessing-card__ornament::before, .blessing-card__ornament::after {
+  content: '';
+  width: 31px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgb(233 199 150 / 58%));
+}
+.blessing-card__ornament::after { transform: scaleX(-1); }
+.blessing-card__ornament i { width: 7px; height: 7px; border: 1px solid var(--champagne); transform: rotate(45deg); }
+.blessing-card h2 {
+  margin: 0;
+  font: 400 clamp(36px, 4.15vw, 58px)/0.83 var(--serif);
+  text-transform: uppercase;
+  letter-spacing: -0.028em;
+}
+.blessing-card--secret h2 span { display: block; }
+.blessing-card--secret h2 span:first-child { font-size: 0.75em; line-height: 1.12; letter-spacing: 0.06em; }
+.blessing-card--secret #blessing-message { margin: 22px auto 23px; max-width: 26ch; font: 500 clamp(22px, 2vw, 27px)/1.19 var(--serif); }
+.blessing-card__signoff { margin: 0; color: var(--champagne); font: 600 10px/1.55 var(--sans); letter-spacing: 0.21em; text-transform: uppercase; }
+.blessing-card--secret {
+  border-color: rgb(226 207 255 / 57%);
+  background: radial-gradient(ellipse at 35% 0%, rgb(127 96 177 / 23%), transparent 68%), linear-gradient(146deg, #192740, #101b31 64%, #10162d);
+}
+.blessing-card--secret::before { border-color: rgb(226 207 255 / 22%); }
+.blessing-card--secret::backdrop { background: rgb(4 10 22 / 18%); }
+.blessing-card--secret h2 { font-size: clamp(28px, 2.55vw, 36px); line-height: 1.06; }
+.blessing-card--secret h2 span:last-child { white-space: nowrap; }
+.blessing-card--secret .blessing-card__signoff {
+  color: #dfd0f3;
+  font: italic 500 18px/1.35 var(--serif);
+  text-transform: none;
+  letter-spacing: 0.025em;
+}
+
+:root:lang(zh) .greeting h1 {
+  font: 500 clamp(34px, 5.65vw, 100px)/1.2 var(--serif);
+}
+:root:lang(zh) .greeting h1 span,
+:root:lang(zh) .blessing-card--secret h2 span {
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: 0.065em;
+}
+:root:lang(zh) .greeting p { margin-block-start: 16px; letter-spacing: 0.08em; }
+:root:lang(zh) .view-tools :is(p, .object-hint, button) { letter-spacing: 0.08em; }
+:root:lang(zh) .blessing-card--secret h2 { font: 500 clamp(26px, 3.05vw, 43px)/1.25 var(--serif); }
+:root:lang(zh) .blessing-card--secret #blessing-message { max-width: 17em; font: 400 clamp(16px, 1.24vw, 19px)/1.75 var(--sans); }
+:root:lang(zh) .blessing-card--secret .blessing-card__signoff { font: 500 12px/1.65 var(--sans); letter-spacing: 0.06em; }
+.blessing-card--gift { container-type: inline-size; }
+.blessing-card--gift .blessing-card__ornament { min-height: 13px; margin-block-end: 20px; }
+.blessing-card--gift h2 {
+  font: 400 clamp(30px, 3.25vw, 45px)/1.08 var(--serif);
+  letter-spacing: 0.015em;
+}
+.blessing-card--gift h2:lang(zh) { font: 500 clamp(27px, 2.55vw, 37px)/1.25 var(--serif); }
+.blessing-card--gift .gift-card-message {
+  margin: 23px auto 26px;
+  max-inline-size: 27ch;
+  color: #f4e8d8;
+  font: 400 clamp(23px, 2.05vw, 28px)/1.46 var(--serif);
+  text-wrap: balance;
+}
+.blessing-card--gift .gift-card-message:lang(zh) {
+  max-inline-size: 16em;
+  font: 500 clamp(17px, 1.4vw, 20px)/1.96 var(--serif);
+  font-size: min(clamp(17px, 1.4vw, 20px), 6.8cqi);
+  white-space: pre-line;
+  letter-spacing: 0.035em;
+  line-break: strict;
+}
+.blessing-card--gift .blessing-card__signoff { font-weight: 500; letter-spacing: 0.15em; }
+.blessing-card--gift .blessing-card__signoff:lang(zh) { letter-spacing: 0.08em; }
+.blessing-card--gift .language-control {
+  inline-size: fit-content;
+  margin: 0 auto;
+}
+:root:lang(zh-HK) .blessing-card--secret #blessing-message { white-space: pre-line; }
+@keyframes blessing-appear {
+  from { opacity: 0; transform: translateY(9px) scale(0.973); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (pointer: coarse) {
+  .view-hint--pointer { display: none; }
+  .view-hint--touch { display: inline; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  :root { --gutter: clamp(16px, 5.2vw, 48px); }
+  .greeting {
+    align-self: start;
+    justify-self: center;
+    text-align: center;
+    margin: max(clamp(24px, 6.4svh, 80px), calc(env(safe-area-inset-top) + 12px)) 0 0;
+  }
+  .greeting-ornament { justify-content: center; margin-bottom: 12px; }
+  .greeting h1 { font-size: clamp(41px, 11.7vw, 80px); }
+  :root:lang(zh) .greeting h1 { font-size: clamp(36px, 10.8vw, 70px); }
+  .greeting p { margin-top: 16px; }
+  .wonderland::after { background: radial-gradient(ellipse at 50% 52%, transparent 41%, rgb(2 7 15 / 46%) 100%); }
+  .wonderland::before { background: linear-gradient(180deg, rgb(2 7 15 / 52%) 15%, transparent 40%); }
+  .view-tools { bottom: max(14px, env(safe-area-inset-bottom)); padding-top: 8px; }
+  .view-tools p { font-size: 10px; letter-spacing: 0.04em; }
+  .blessing-card { inset: auto 0 max(14px, env(safe-area-inset-bottom)); width: min(394px, calc(100% - 2 * var(--gutter))); margin: 0 auto; padding: 30px 26px 25px; }
+  .blessing-card h2 { font-size: clamp(37px, 10.5vw, 51px); }
+  .blessing-card--gift h2 { font-size: clamp(30px, 8.5vw, 39px); }
+  .blessing-card--gift .gift-card-message { margin-block: 20px 22px; }
+  .wonderland[data-blessing-open='guardian'] .greeting { visibility: hidden; }
+  .blessing-card--secret { inset: max(16px, env(safe-area-inset-top)) 0 auto; padding: 23px 22px 20px; }
+  .blessing-card--secret h2 { font-size: clamp(23px, 7.55vw, 34px); }
+  .blessing-card--secret .blessing-card__ornament { margin-bottom: 12px; }
+  .blessing-card--secret #blessing-message { margin-block: 15px 13px; }
+  .blessing-card--secret .blessing-card__signoff { font-size: 16px; }
+  .blessing-card--secret #blessing-message { margin-block: 16px 19px; }
+}
+
+@media (max-width: 620px) {
+  .scene-settings {
+    inset-block-start: max(8px, env(safe-area-inset-top));
+    inset-inline-end: max(12px, env(safe-area-inset-right));
+  }
+  .view-tools { display: grid; gap: 6px; grid-template-columns: minmax(0, 1fr); }
+  .view-tools p { text-align: center; }
+  .view-tools::before {
+    position: absolute;
+    z-index: -1;
+    inset: -36px calc(-1 * var(--gutter)) -80px;
+    content: '';
+    background: linear-gradient(transparent, rgb(5 11 23 / 68%) 45px, rgb(5 11 23 / 77%));
+  }
+}
+
+@media (max-width: 620px) and (max-aspect-ratio: 1/1) {
+  .greeting { margin-block-start: max(clamp(57px, 6.4svh, 80px), calc(env(safe-area-inset-top) + 50px)); }
+}
+
+@media (max-width: 620px) and (max-height: 610px) {
+  .view-tools p {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .view-tools::before { inset-block-start: 0; }
+}
+
+@media (max-height: 500px) and (min-aspect-ratio: 1/1) {
+  .greeting { margin-bottom: 31px; }
+  .greeting-ornament { margin-bottom: 12px; }
+  .greeting h1 { font-size: min(6.65vw, 16vh); }
+  :root:lang(zh) .greeting h1 { font-size: min(5.65vw, 14vh); }
+  .greeting p { margin-top: 14px; }
+  .view-tools { bottom: 10px; padding-top: 4px; }
+}
+
+/* Let browser chrome resize the touch viewport without changing desktop framing. */
+@media (pointer: coarse) {
+  .wonderland {
+    block-size: 100dvh;
+    min-block-size: 0;
+    --safe-l: env(safe-area-inset-left, 0px);
+    --safe-r: env(safe-area-inset-right, 0px);
+    --safe-t: env(safe-area-inset-top, 0px);
+    --safe-b: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  .scene-settings {
+    top: max(8px, var(--safe-t));
+    right: max(12px, calc(var(--safe-r) + 6px));
+  }
+  .prologue-replay, .prologue__skip {
+    top: max(8px, var(--safe-t));
+    left: max(12px, calc(var(--safe-l) + 6px));
+  }
+  .greeting { margin-left: max(var(--gutter), calc(var(--safe-l) + 10px)); }
+  .view-tools {
+    inset: auto max(14px, calc(var(--safe-r) + 6px)) max(6px, var(--safe-b)) max(14px, calc(var(--safe-l) + 6px));
+  }
+  .blessing-card {
+    inset: var(--safe-t) auto var(--safe-b) max(16px, calc(var(--safe-l) + 8px));
+    max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 16px);
+    width: min(410px, 48vw + 28px);
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  /* Keep the topper and the front row of gifts reachable, including on
+     phones where the safe area pushes the controls towards the tree. */
+  .scene-settings:has(.immersive-toggle) {
+    left: max(12px, calc(var(--safe-l) + 6px));
+    pointer-events: none;
+  }
+  .scene-settings > * { pointer-events: auto; }
+  .scene-settings:has(.immersive-toggle) .language-control {
+    order: -1;
+    margin-left: 52px;
+    margin-right: auto;
+  }
+  .prologue-replay { display: grid; place-items: center; min-width: 44px; }
+  .prologue-replay span, .audio-launch span { display: none; }
+  .prologue-replay svg { display: block; }
+  .audio-controls .audio-launch { padding-inline: 0; }
+  .scene-settings .language-control button { min-height: 44px; }
+  .greeting { margin-bottom: 12px; }
+  .greeting h1 { font-size: min(6vw, 13dvh); }
+  :root:lang(zh) .greeting h1 { font-size: min(5.4vw, 12dvh); }
+  .greeting p, :root:lang(zh) .greeting p {
+    margin-top: 10px;
+    max-width: 36vw;
+    letter-spacing: .035em;
+    text-wrap: balance;
+    text-shadow: 0 1px 4px #030916, 0 1px 12px #030916;
+  }
+  .view-tools p, .object-hint { letter-spacing: .045em; }
+  .view-tools p { text-align: right; text-shadow: 0 1px 3px #030916, 0 1px 6px #030916; }
+  .view-tools p::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -26px -56px -26px auto;
+    width: 320px;
+    background: radial-gradient(ellipse closest-side, #03091699, transparent);
+  }
+  .view-tools button { padding-inline: 3px; letter-spacing: .035em; }
+  .view-tools {
+    display: flex;
+    flex-direction: row-reverse;
+    padding-top: 3px;
+    border: 0;
+  }
+  .camera-presets { width: clamp(222px, 32vw, 288px); margin-right: auto; }
+  .view-tools::before { display: none; }
+  .blessing-card { padding: 23px 22px 19px; }
+  .blessing-card .blessing-card__ornament { margin-bottom: 10px; }
+  .blessing-card--secret #blessing-message { margin-block: 12px; }
+  .blessing-card--secret h2 { font-size: min(26px, 4vw); }
+  .blessing-card--secret .blessing-card__signoff { font-size: 16px; }
+  .blessing-card--gift .gift-card-message { font-size: 21px; line-height: 1.3; }
+  .blessing-card--gift .gift-card-message:lang(zh) { line-height: 1.65; }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 340px) {
+  .prologue { padding-bottom: max(12px, var(--safe-b)); }
+  .prologue__hero { gap: 5px; }
+  .prologue__line { margin-top: 5px; }
+  .prologue__action { margin-top: 9px; gap: 4px; }
+  .greeting-ornament { margin-bottom: 6px; }
+  .blessing-card { padding-block: 15px; }
+  .blessing-card .blessing-card__ornament { margin-bottom: 5px; }
+  .blessing-card--secret #blessing-message { margin-block: 7px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wonderland::before, .view-tools button { transition: none; }
+  .blessing-card[open] { animation: none; }
+}
+
+.walk-zone, .walk-hint {
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
+}
+.walk-zone {
+  left: max(14px, env(safe-area-inset-left));
+  bottom: calc(58px + env(safe-area-inset-bottom));
+  width: clamp(108px, 19vw, 176px);
+  height: clamp(84px, 31dvh, 152px);
+}
+.walk-hint {
+  z-index: 2;
+  bottom: max(20%, calc(68px + env(safe-area-inset-bottom)));
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 86%;
+  padding: 10px 18px;
+  border: 1px solid rgb(233 199 150 / 40%);
+  border-radius: 9px;
+  background: rgb(8 18 41 / 90%);
+  color: var(--champagne);
+  font: 500 13px/1.5 var(--sans);
+  letter-spacing: .05em;
+  text-align: center;
+  text-wrap: balance;
+  animation: walk-hint 5s ease both;
+}
+.walk-hint kbd {
+  font: 600 12px var(--sans);
+  letter-spacing: .16em;
+  padding: 3px 5px;
+  margin-right: 5px;
+  border: 1px solid rgb(233 199 150 / 48%);
+  border-radius: 4px;
+}
+.walk-hint span:last-child { display: none; }
+@media (pointer: coarse) {
+  .walk-hint { font-size: 12px; padding: 7px 12px; }
+  .walk-hint span:first-child { display: none; }
+  .walk-hint span:last-child { display: inline; }
+}
+@media (orientation: portrait) {
+  .walk-zone { bottom: calc(108px + env(safe-area-inset-bottom)); }
+}
+@keyframes walk-hint {
+  0%, 100% { opacity: 0; }
+  7%, 84% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walk-hint { animation: none; }
+}
+
+.blessing-card.blessing-card--invitation {
+  inset: 0;
+  margin: auto;
+  width: min(395px, calc(100% - 24px));
+  padding: 26px 30px 24px;
+  max-height: calc(100dvh - max(20px, env(safe-area-inset-top) + env(safe-area-inset-bottom)));
+  background: radial-gradient(ellipse at 50% -12%, #4b3269, transparent 70%), linear-gradient(155deg, #26183c, #151128 76%);
+  scrollbar-width: thin;
+  scrollbar-color: #705880 transparent;
+}
+.blessing-card--invitation .blessing-card__ornament { margin-bottom: 7px; opacity: .75; }
+.invitation-eyebrow {
+  margin: 0;
+  color: var(--champagne);
+  font: 600 10px/1.4 var(--sans);
+  letter-spacing: .23em;
+}
+.blessing-card--invitation h2 { margin: 4px 0 8px; }
+.blessing-card--invitation .gift-card-message { margin: 0 auto 8px; }
+.invitation-message {
+  margin: 0 0 10px;
+  font: 500 13px/1.7 var(--sans);
+}
+.invitation-message span { display: block; }
+.invitation-whisper { margin: 10px 0 2px; color: #f2dafa; font-size: 12px; }
+.blessing-card--invitation .language-control { width: fit-content; margin: 0 auto; }
+
+/* Inactive translations reserve the space for this card's longest copy. */
+.gift-card-languages {
+  display: grid;
+  align-items: end;
+}
+.blessing-card--gift .gift-card-languages { align-items: center; }
+.gift-card-copy {
+  grid-area: 1 / 1;
+  min-inline-size: 0;
+}
+.gift-card-copy:lang(en) {
+  --sans: Inter, system-ui, sans-serif;
+  --serif: 'Cormorant Garamond Variable', Georgia, serif;
+}
+.gift-card-copy[aria-hidden='true'] { visibility: hidden; }
+.gift-card-message { overflow-wrap: break-word; }
+.gift-card-message:lang(zh) { line-break: strict; }
+.gift-card-footer {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-block-start: 11px;
+}
+.gift-card-signature {
+  display: block;
+  inline-size: 92px;
+  block-size: 46px;
+  object-fit: contain;
+  opacity: .86;
+}
+.blessing-card--gift .blessing-card__signoff:lang(zh) {
+  font: 500 12px/1.65 var(--sans);
+  letter-spacing: .08em;
+}
+.blessing-card--invitation .gift-card-message {
+  max-inline-size: 26ch;
+  font: 500 clamp(20px, 2vw, 25px)/1.16 var(--serif);
+}
+.blessing-card--invitation .gift-card-message:lang(zh) {
+  font: 500 16px/1.5 var(--sans);
+}
+.blessing-card--invitation h2 {
+  font: 500 clamp(29px, 3vw, 39px)/1.03 var(--serif);
+  text-wrap: balance;
+}
+.blessing-card--invitation h2:lang(zh) { line-height: 1.23; }
+.blessing-card.blessing-card--invitation { padding-block: 20px 18px; }
+.blessing-card--invitation .invitation-message { margin-block-end: 9px; }
+.blessing-card--invitation .gift-card-footer { margin-block-start: 6px; gap: 5px; }
+.blessing-card--invitation .invitation-whisper { margin-block-start: 7px; }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  .blessing-card--gift { padding-block: 15px 13px; }
+  .blessing-card--gift .blessing-card__ornament { margin-block-end: 8px; }
+  .blessing-card--gift .gift-card-message { margin-block: 10px 12px; }
+  .gift-card-footer { margin-block-start: 6px; gap: 4px; }
+  .gift-card-signature { inline-size: 76px; block-size: 38px; }
+
+  .blessing-card.blessing-card--invitation {
+    inline-size: min(610px, calc(100% - max(24px, env(safe-area-inset-left) + env(safe-area-inset-right))));
+    padding: 13px 23px 11px;
+  }
+  .invitation-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(12px, 3vw, 25px);
+  }
+  .blessing-card--invitation .invitation-message { margin-block-end: 0; }
+  .blessing-card--invitation h2 { font-size: 30px; }
+}
+
+@media (orientation: landscape) and (max-height: 360px) {
+  .blessing-card.blessing-card--invitation { padding: 10px 17px 9px; }
+  .blessing-card--invitation .blessing-card__ornament { display: none; }
+  .blessing-card--invitation .invitation-intro h2 { margin-block: 3px 5px; }
+  .blessing-card--invitation .gift-card-message { margin-block-end: 5px; }
+  .invitation-content { gap: 12px; }
+  .invitation-message { line-height: 1.45; }
+  .invitation-notes {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    column-gap: 10px;
+    margin-block-start: 6px;
+  }
+  .invitation-notes .invitation-whisper { margin-block-start: 0; }
+  .blessing-card--invitation .gift-card-signature { inline-size: 66px; block-size: 33px; }
+}
